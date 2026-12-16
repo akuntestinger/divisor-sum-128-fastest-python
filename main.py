@@ -7,8 +7,8 @@ bases = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 def prime(n):
     d, s = n - 1, 0
-    while d % 2 == 0:
-        d //= 2
+    while not d & 1:
+        d >>= 1
         s += 1
     for a in bases:
         a %= n
